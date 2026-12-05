@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80">
+  <rect width="16" height="80" fill="#eab308"/>
+  <rect x="16" width="184" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="28" y="36" font-family="Arial Narrow, sans-serif" font-size="22" font-weight="700" fill="#111111">LOT TICKET</text>
+  <text x="28" y="58" font-family="Consolas, monospace" font-size="12" fill="#111111">IL-4401</text>
+</svg>

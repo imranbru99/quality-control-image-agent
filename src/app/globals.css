@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: color-mix(in srgb, #111111 68%, #ffffff);
+  --line: #111111;
+  --soft: #f6f6f6;
+  --shadow: 6px 6px 0 #111111;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #111111;
+  --ink: #ffffff;
+  --muted: color-mix(in srgb, #ffffff 72%, #111111);
+  --line: #eab308;
+  --soft: #1a1a1a;
+  --shadow: 6px 6px 0 #eab308;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-yellow: #eab308;
+  --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #eab308 18%, transparent), transparent 12rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+::selection { background: #eab308; color: #111111; }
+
+:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #eab308;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: #eab308;
+  color: #111111;
+  padding: 0.5rem 0.8rem;
+  font-weight: 700;
+}
+
+.skip-link:focus { top: 1rem; }
+
+.hazard {
+  background: repeating-linear-gradient(-45deg, #eab308 0 10px, #111111 10px 20px);
+}
+
+.ticket {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  border: 3px solid #111111;
+  padding: 0.15rem 0.45rem 0.05rem;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+
+.stamp-pass { background: #ffffff; color: #111111; }
+.stamp-fail { background: #eab308; color: #111111; }
+.stamp-open { background: #ffffff; color: #111111; border-style: dashed; transform: none; }
+
+.prose-lane p { margin: 0 0 1rem; line-height: 1.65; }
+.prose-lane h2 {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 1.6rem 0 0.45rem;
+}
+.prose-lane ul { margin: 0 0 1rem 1.1rem; list-style: square; }
+.prose-lane li { margin: 0.3rem 0; }
+
+input, select, textarea {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media print {
+  header, footer, nav, aside, .no-print { display: none !important; }
+  body { background: white; color: black; }
+  .ticket { box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stamp { transform: none; }
+}
